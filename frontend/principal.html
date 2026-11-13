@@ -116,46 +116,6 @@
       .btn-main { width: 90%; }
     }
 
-    .main-container {
-  padding: 40px 20px;
-  display: flex;
-  justify-content: center;
-}
-
-.main-cards-row {
-  display: flex;
-  flex-wrap: nowrap;
-  justify-content: center;
-  gap: 30px;
-  overflow-x: auto; /* permite rolar horizontalmente se a tela for pequena */
-}
-
-.card-custom {
-  background: #fff;
-  border-radius: 16px;
-  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
-  padding: 25px;
-  width: 260px;
-  min-height: 240px;
-  transition: transform 0.2s ease;
-}
-
-.card-custom:hover {
-  transform: translateY(-4px);
-}
-
-.card-title {
-  font-size: 1.2rem;
-  font-weight: 600;
-  margin-bottom: 15px;
-}
-
-.btn-main {
-  display: block;
-  width: 100%;
-  margin: 6px 0;
-}
-
     /* Usuário */
     #usuarioTopo { color: white; }
     #usuarioTopo i { color: white; }
@@ -193,54 +153,43 @@
   <div id="session-timer">
     Sessão expira em <span id="timer"></span>
   </div>
-<!-- ==========================
-     CONTEÚDO PRINCIPAL
-========================== -->
-<div class="main-container">
-  <div class="container-fluid">
-    <div class="row justify-content-center align-items-start g-3 flex-wrap-nowrap main-cards-row">
 
-      <!-- Acidentes de Trabalho -->
-      <div class="col-auto">
-        <div class="card-custom text-center">
-          <div class="card-title">Acidentes do Trabalho</div>
-          <button id="btnCadastrarAcidente" class="btn btn-primary btn-main">Cadastrar Acidente</button>
-          <button id="btnRelatorios" class="btn btn-success btn-main">Relatórios</button>
-          <button id="btnPesquisa" class="btn btn-dark btn-main">Pesquisar Cadastros</button>
+  <!-- Conteúdo principal: TRÊS CAIXAS LADO A LADO -->
+  <div class="main-container">
+    <div class="container">
+      <div class="row g-4 justify-content-center align-items-start">
+        <!-- Acidentes de Trabalho -->
+        <div class="col-md-4 d-flex justify-content-center">
+          <div class="card-custom text-center">
+            <div class="card-title">Acidentes do Trabalho</div>
+            <button id="btnCadastrarAcidente" class="btn btn-primary btn-main">Cadastrar Acidente</button>
+            <button id="btnRelatorios" class="btn btn-success btn-main">Relatórios</button>
+            <button id="btnPesquisa" class="btn btn-dark btn-main">Pesquisar Cadastros</button>
+          </div>
+        </div>
+
+        <!-- Entrega de EPI -->
+        <div class="col-md-4 d-flex justify-content-center">
+          <div class="card-custom text-center">
+            <div class="card-title">Entrega de EPI</div>
+            <!-- IDs novos (placeholders) - não removi seu código original -->
+            <button id="btnCadastrarEpi" class="btn btn-primary btn-main">Gerenciar EPIs</button>
+            <button id="btnRelatorioEpi" class="btn btn-success btn-main">Relatórios</button>
+            <button id="btnentregarEpi" class="btn btn-dark btn-main">Entregar EPI</button>
+          </div>
+        </div>
+
+        <!-- Configurações -->
+        <div class="col-md-4 d-flex justify-content-center">
+          <div class="card-custom text-center">
+            <div class="card-title">Configurações</div>
+            <button id="btnusuario" class="btn btn-secondary btn-main">Cadastrar Usuário</button>
+            <button id="btnSair" class="btn btn-danger btn-main">Sair</button>
+          </div>
         </div>
       </div>
-
-      <!-- Entrega de EPI -->
-      <div class="col-auto">
-        <div class="card-custom text-center">
-          <div class="card-title">Entrega de EPI</div>
-          <button id="btnCadastrarEpi" class="btn btn-primary btn-main">Gerenciar EPIs</button>
-          <button id="btnRelatorioEpi" class="btn btn-success btn-main">Relatórios</button>
-          <button id="btnentregarEpi" class="btn btn-dark btn-main">Entregar EPI</button>
-        </div>
-      </div>
-
-      <!-- Controle de Extintores -->
-      <div class="col-auto">
-        <div class="card-custom text-center">
-          <div class="card-title">Controle de Extintores</div>
-          <button id="btnGerenciarExtintores" class="btn btn-primary btn-main">Gerenciar Extintores</button>
-        </div>
-      </div>
-
-      <!-- Configurações -->
-      <div class="col-auto">
-        <div class="card-custom text-center">
-          <div class="card-title">Configurações</div>
-          <button id="btnusuario" class="btn btn-secondary btn-main">Cadastrar Usuário</button>
-          <button id="btnSair" class="btn btn-danger btn-main">Sair</button>
-        </div>
-      </div>
-
     </div>
   </div>
-</div>
-
 
 <!-- Modal Renovar -->
   <div class="modal fade" id="modalRenovar" tabindex="-1" aria-labelledby="modalRenovarLabel" aria-hidden="true">
@@ -271,12 +220,13 @@
       </div>
       <div class="modal-body">
         <select id="tipoRelatorioEpi" class="form-control">
-          <option value="">Selecione o tipo de relatório</option>
-          <option value="geral">Relatório Geral de EPIs Ativos</option>
-          <option value="funcionario">Relatório de EPIs por Funcionário</option>
-        </select>
+  <option value="">Selecione o tipo de relatório</option>
+  <option value="geral">Relatório Geral de EPIs Ativos</option>
+  <option value="funcionario">Relatório de EPIs por Funcionário</option>
+  <option value="setor">Relatório de EPIs por Setor</option>
+</select>
 
-        <div id="grupoFuncionario" style="display:none; margin-top:10px;">
+   <div id="grupoFuncionario" style="display:none; margin-top:10px;">
   <label for="selectFuncionario">Selecione o Funcionário:</label>
   <select id="selectFuncionario" name="selectFuncionario" class="form-control"
           onfocus="this.size=5;"
@@ -285,12 +235,26 @@
     <option value="">-- Escolha um funcionário --</option>
   </select>
 </div>
-      </div>
-      <div class="modal-footer">
-        <button type="button" id="btnGerarRelatorioEpi" class="btn btn-primary">Gerar Relatório</button>
-      </div>
-    </div>
-  </div>
+
+<div id="grupoSetor" style="display:none; margin-top:10px;">
+  <label for="selectSetor">Selecione o Setor:</label>
+  <select id="selectSetor" name="selectSetor" class="form-control"
+          onfocus="this.size=5;"
+          onblur="this.size=1;"
+          onchange="this.size=1; this.blur();">
+    <option value="">-- Escolha um setor --</option>
+  </select>
+</div>
+
+</div>
+
+<div class="modal-footer">
+  <button type="button" id="btnGerarRelatorioEpi" class="btn btn-primary">
+    Gerar Relatório
+  </button>
+</div>
+</div>
+</div>
 </div>
 
 
@@ -451,61 +415,118 @@ if (btnRelatorioEpi) {
 
 document.getElementById("btnGerarRelatorioEpi").addEventListener("click", () => {
   const tipo = document.getElementById("tipoRelatorioEpi").value;
+
   if (!tipo) {
     alert("Selecione um tipo de relatório");
     return;
   }
 
+  // Relatório geral
   if (tipo === "geral") {
     window.open(`${API_BASE}/relatorios-epi-geral`, "_blank");
-} else if (tipo === "funcionario") {
-  const nome = document.getElementById("selectFuncionario").value;
-  if (!nome) {
-    alert("Selecione um funcionário!");
-    return;
   }
-  window.open(`${API_BASE}/relatorios-epi-funcionario?nome=${encodeURIComponent(nome)}`, "_blank");
-}
 
+  // Relatório por funcionário
+  else if (tipo === "funcionario") {
+    const nome = document.getElementById("selectFuncionario").value;
+
+    if (!nome) {
+      alert("Selecione um funcionário!");
+      return;
+    }
+
+    window.open(
+      `${API_BASE}/relatorios-epi-funcionario?nome=${encodeURIComponent(nome)}`,
+      "_blank"
+    );
+  }
+
+  // Relatório por setor
+  else if (tipo === "setor") {
+    const setor = document.getElementById("selectSetor").value;
+
+    if (!setor) {
+      alert("Selecione um setor!");
+      return;
+    }
+
+    window.open(
+      `${API_BASE}/relatorios-epi-setor?setor=${encodeURIComponent(setor)}`,
+      "_blank"
+    );
+  }
 });
-
-/* ===========================
-   HANDLER EXTINTORES
-   =========================== */
-const btnGerenciarExtintores = document.getElementById("btnGerenciarExtintores");
-if (btnGerenciarExtintores) {
-  btnGerenciarExtintores.addEventListener("click", () => {
-    window.location.href = "extintores.html"; // 🔹 leva à tela de Extintores
-  });
-}
 
 // Quando escolhe relatório por funcionário → carregar lista
 document.getElementById("tipoRelatorioEpi").addEventListener("change", async (e) => {
-  const grupo = document.getElementById("grupoFuncionario");
-  const select = document.getElementById("selectFuncionario");
+  const tipo = e.target.value;
 
-  if (e.target.value === "funcionario") {
-    grupo.style.display = "block";
+  const grupoFuncionario = document.getElementById("grupoFuncionario");
+  const grupoSetor = document.getElementById("grupoSetor");
 
-    // 🔹 Buscar lista de nomes
+  const selectFuncionario = document.getElementById("selectFuncionario");
+  const selectSetor = document.getElementById("selectSetor");
+
+  // Ocultar os seletores inicialmente
+  grupoFuncionario.style.display = "none";
+  grupoSetor.style.display = "none";
+
+  // Relatório por funcionário
+  if (tipo === "funcionario") {
+    grupoFuncionario.style.display = "block";
+
     try {
       const res = await fetch(`${API_BASE}/funcionarios-nomes`);
+
+      if (!res.ok) {
+        throw new Error("Erro ao buscar funcionários");
+      }
+
       const funcionarios = await res.json();
 
-      // limpar opções antigas
-      select.innerHTML = `<option value="">-- Escolha um funcionário --</option>`;
+      selectFuncionario.innerHTML =
+        `<option value="">-- Escolha um funcionário --</option>`;
 
       funcionarios.forEach(f => {
         const opt = document.createElement("option");
         opt.value = f.nome;
         opt.textContent = f.nome;
-        select.appendChild(opt);
+        selectFuncionario.appendChild(opt);
       });
+
     } catch (err) {
       console.error("Erro ao carregar funcionários:", err);
+      alert("Não foi possível carregar a lista de funcionários.");
     }
-  } else {
-    grupo.style.display = "none";
+  }
+
+  // Relatório por setor
+  else if (tipo === "setor") {
+    grupoSetor.style.display = "block";
+
+    try {
+      const res = await fetch(`${API_BASE}/setores`);
+
+      if (!res.ok) {
+        throw new Error("Erro ao buscar setores");
+      }
+
+      const setores = await res.json();
+
+      selectSetor.innerHTML =
+        `<option value="">-- Escolha um setor --</option>`;
+
+      setores.forEach(s => {
+        const opt = document.createElement("option");
+        opt.value = s.setor;
+        opt.textContent = s.setor;
+        selectSetor.appendChild(opt);
+      });
+
+    } catch (err) {
+      console.error("Erro ao carregar setores:", err);
+      alert("Não foi possível carregar a lista de setores.");
+    }
   }
 });
 
@@ -513,3 +534,4 @@ document.getElementById("tipoRelatorioEpi").addEventListener("change", async (e)
 
 </body>
 </html>
+
