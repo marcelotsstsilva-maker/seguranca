@@ -100,17 +100,20 @@ exports.relatorioEpiSetor = async (req, res) => {
       funcionarios[chave].epis.push(r);
     });
 
+    
     // =================== LISTAGEM ===================
     Object.values(funcionarios).forEach((funcionario) => {
 
-      // Verifica espaço antes de iniciar funcionário
       if (doc.y > 680) {
         doc.addPage();
       }
 
+      // Dados do funcionário
       doc.font("Helvetica-Bold")
         .fontSize(12)
         .text(`Funcionário: ${funcionario.nome || "Não informado"}`);
+
+      doc.moveDown(0.5);
 
       doc.font("Helvetica-Bold")
         .text("Matrícula: ", { continued: true });
@@ -118,13 +121,15 @@ exports.relatorioEpiSetor = async (req, res) => {
       doc.font("Helvetica")
         .text(funcionario.matricula || "Não informado");
 
+      doc.moveDown(0.5);
+
       doc.font("Helvetica-Bold")
         .text("Função: ", { continued: true });
 
       doc.font("Helvetica")
         .text(funcionario.funcao || "Não informado");
 
-      doc.moveDown(0.8);
+      doc.moveDown(1);
 
       // =================== EPIs DO FUNCIONÁRIO ===================
       funcionario.epis.forEach((r) => {
@@ -133,12 +138,16 @@ exports.relatorioEpiSetor = async (req, res) => {
           doc.addPage();
         }
 
+        // Nome do EPI
         doc.font("Helvetica-Bold").text("EPI: ", {
           continued: true
         });
 
         doc.font("Helvetica").text(r.epi || "Não informado");
 
+        doc.moveDown(0.5);
+
+        // CA e quantidade
         doc.font("Helvetica-Bold").text("CA: ", {
           continued: true
         });
@@ -153,6 +162,9 @@ exports.relatorioEpiSetor = async (req, res) => {
 
         doc.font("Helvetica").text(r.quantidade || "0");
 
+        doc.moveDown(0.5);
+
+        // Validade e data de entrega
         doc.font("Helvetica-Bold").text("Validade: ", {
           continued: true
         });
@@ -170,6 +182,9 @@ exports.relatorioEpiSetor = async (req, res) => {
           formatDate(r.entrega) || "Não informado"
         );
 
+        doc.moveDown(0.5);
+
+        // Vida útil
         doc.font("Helvetica-Bold").text("Vida Útil: ", {
           continued: true
         });
@@ -178,7 +193,8 @@ exports.relatorioEpiSetor = async (req, res) => {
           formatDate(r.vida) || "Não informado"
         );
 
-        doc.moveDown(0.8);
+        // Espaço entre um EPI e outro
+        doc.moveDown(1);
       });
 
       // Linha separadora entre funcionários
@@ -190,7 +206,7 @@ exports.relatorioEpiSetor = async (req, res) => {
         .lineWidth(1)
         .stroke();
 
-      doc.moveDown(1);
+      doc.moveDown(1.5);
     });
 
     doc.end();
