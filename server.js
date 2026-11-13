@@ -33,6 +33,8 @@ const relatorioEpiRoutes = require("./routes/relatorioEpiRoutes");
 const relatorioEpiFuncionarioRoutes = require("./routes/relatorioEpiFuncionarioRoutes");
 const extintorRoutes = require("./routes/extintorRoutes");
 const relatorioExtintoresRoutes = require("./routes/relatorioExtintoresRoutes");
+const relatorioEpiSetorRoutes = require("./routes/relatorioEpiSetorRoutes");
+
 
 
 const app = express();
@@ -156,6 +158,7 @@ app.use("/", relatorioEpiRoutes);
 app.use("/", relatorioEpiFuncionarioRoutes);
 app.use("/", extintorRoutes);
 app.use(relatorioExtintoresRoutes);
+app.use("/", relatorioEpiSetorRoutes);
 
 
 // ============================
