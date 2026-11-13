@@ -34,6 +34,7 @@ const relatorioEpiFuncionarioRoutes = require("./routes/relatorioEpiFuncionarioR
 const extintorRoutes = require("./routes/extintorRoutes");
 const relatorioExtintoresRoutes = require("./routes/relatorioExtintoresRoutes");
 const relatorioEpiSetorRoutes = require("./routes/relatorioEpiSetorRoutes");
+const setoresRoutes = require("./routes/setoresRoutes");
 
 
 
@@ -159,6 +160,7 @@ app.use("/", relatorioEpiFuncionarioRoutes);
 app.use("/", extintorRoutes);
 app.use(relatorioExtintoresRoutes);
 app.use("/", relatorioEpiSetorRoutes);
+app.use("/setores", setoresRoutes);
 
 
 // ============================
