@@ -179,14 +179,19 @@
           </div>
         </div>
 
-        <!-- Configurações -->
-        <div class="col-md-4 d-flex justify-content-center">
-          <div class="card-custom text-center">
-            <div class="card-title">Configurações</div>
-            <button id="btnusuario" class="btn btn-secondary btn-main">Cadastrar Usuário</button>
-            <button id="btnSair" class="btn btn-danger btn-main">Sair</button>
-          </div>
-        </div>
+<!-- Configurações -->
+<div class="col-md-4 d-flex justify-content-center">
+  <div class="card-custom text-center">
+    <div class="card-title">Configurações</div>
+    <button id="btnusuario" class="btn btn-secondary btn-main">Cadastrar Usuário</button>
+
+    <button id="btnFuncionarios" class="btn btn-primary btn-main">
+      <i class="bi bi-people"></i> Gerenciar Funcionários
+    </button>
+
+    <button id="btnSair" class="btn btn-danger btn-main">Sair</button>
+  </div>
+</div>
       </div>
     </div>
   </div>
@@ -279,6 +284,9 @@
     document.getElementById("btnusuario").addEventListener("click", () => {
       window.location.href = "usuario.html";
     });
+    document.getElementById("btnFuncionarios").addEventListener("click", () => {
+  window.location.href = "gerenciar-funcionarios.html";
+});
 
    document.getElementById("btnSair").addEventListener("click", async () => {
   // Remove todos os dados de login
