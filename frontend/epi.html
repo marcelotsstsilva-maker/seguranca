@@ -186,16 +186,20 @@
 
             <hr>
 
-            <div class="mb-3">
-              <label class="form-label">Estoque atual</label>
-              <input type="number" id="editEstoqueCurrent" class="form-control small-input" readonly>
-            </div>
-
-            <div class="mb-3">
-              <label class="form-label">Adicionar quantidade</label>
-              <input type="number" id="editAddEstoque" class="form-control small-input" min="0" value="0">
-              <div class="form-text">Coloque uma quantidade para somar ao estoque atual.</div>
-            </div>
+<div class="mb-3">
+  <label for="editEstoque" class="form-label">Quantidade em estoque</label>
+  <input
+    type="number"
+    id="editEstoque"
+    class="form-control small-input"
+    min="0"
+    step="1"
+    required
+  >
+  <div class="form-text">
+    Informe a quantidade total disponível. Você pode aumentar ou diminuir o estoque.
+  </div>
+</div>
 
           </form>
         </div>
@@ -400,13 +404,19 @@ async function excluirEpi(idepi, nomeEpi) {
 /* Abrir modal de edição (popula campos com strings YYYY-MM-DD) */
 function abrirModalEditar(idepi, epi, ca, compraStr, validadeStr, estoqueVal) {
   editandoId = idepi;
+
   document.getElementById("editEpi").value = epi || "";
   document.getElementById("editCa").value = ca || "";
   document.getElementById("editCompra").value = compraStr || "";
   document.getElementById("editValidade").value = validadeStr || "";
-  document.getElementById("editEstoqueCurrent").value = String(Number(estoqueVal) || 0);
-  document.getElementById("editAddEstoque").value = "0";
-  const modal = new bootstrap.Modal(document.getElementById("modalEditarEpi"));
+
+  document.getElementById("editEstoque").value =
+    String(Number(estoqueVal) || 0);
+
+  const modal = new bootstrap.Modal(
+    document.getElementById("modalEditarEpi")
+  );
+
   modal.show();
 }
 
@@ -417,34 +427,54 @@ async function salvarEdicao() {
   const compra = document.getElementById("editCompra").value || null;
   const validade = document.getElementById("editValidade").value || null;
 
-  const estoqueCurrent = Number(document.getElementById("editEstoqueCurrent").value) || 0;
-  const addQty = Number(document.getElementById("editAddEstoque").value) || 0;
-  if (addQty < 0) { alert("Quantidade a adicionar deve ser >= 0"); return; }
-  const estoqueFinal = estoqueCurrent + addQty;
+  const estoqueInput = document.getElementById("editEstoque").value;
+  const estoque = Number(estoqueInput);
 
   if (!epi || !ca) {
-    alert("Preencha ao menos EPI e CA!");
+    alert("Preencha EPI e CA!");
+    return;
+  }
+
+  if (
+    estoqueInput === "" ||
+    !Number.isInteger(estoque) ||
+    estoque < 0
+  ) {
+    alert("Informe uma quantidade inteira igual ou maior que zero.");
     return;
   }
 
   try {
     const res = await fetch(`${API_BASE}/epi/${editandoId}`, {
       method: "PUT",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ epi, ca, compra, validade, estoque: estoqueFinal })
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        epi,
+        ca,
+        compra,
+        validade,
+        estoque
+      })
     });
 
     if (!res.ok) {
-      const txt = await res.text().catch(()=>null);
+      const txt = await res.text().catch(() => null);
       throw new Error(txt || "Erro ao editar");
     }
 
-    alert("✅ EPI atualizado com sucesso!");
-    bootstrap.Modal.getInstance(document.getElementById("modalEditarEpi")).hide();
+    alert("EPI atualizado com sucesso!");
+
+    bootstrap.Modal
+      .getInstance(document.getElementById("modalEditarEpi"))
+      .hide();
+
     carregarEpis();
+
   } catch (err) {
-    console.error(err);
-    alert("❌ Erro ao editar EPI");
+    console.error("Erro ao editar:", err);
+    alert("Erro ao editar EPI.");
   }
 }
 
