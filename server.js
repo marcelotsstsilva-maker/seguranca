@@ -35,8 +35,7 @@ const extintorRoutes = require("./routes/extintorRoutes");
 const relatorioExtintoresRoutes = require("./routes/relatorioExtintoresRoutes");
 const relatorioEpiSetorRoutes = require("./routes/relatorioEpiSetorRoutes");
 const setoresRoutes = require("./routes/setoresRoutes");
-
-
+const funcionariosCadastroRoutes = require("./routes/funcionariosCadastroRoutes");
 
 const app = express();
 const isProduction = process.env.NODE_ENV === "production";
@@ -161,6 +160,7 @@ app.use("/", extintorRoutes);
 app.use(relatorioExtintoresRoutes);
 app.use("/", relatorioEpiSetorRoutes);
 app.use("/setores", setoresRoutes);
+app.use("/gerenciar-funcionarios", funcionariosCadastroRoutes);
 
 
 // ============================
