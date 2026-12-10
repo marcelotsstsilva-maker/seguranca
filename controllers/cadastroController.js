@@ -1,3 +1,4 @@
+
 const db = require("../db");
 
 // ============================
@@ -6,11 +7,11 @@ const db = require("../db");
 exports.salvarCadastro = async (req, res) => {
   try {
     const {
-      matricula, nome, nascimento, telefone, setor, funcao,
+      matricula, nome, sexo, nascimento, telefone, setor, funcao,
       cnpj, empresa, tel_empresa, endereco, cep, tipo_cat,
-      ult_dia, comun_policia, houve_obito, data_obito, cod_doenca,
-      situacao_doenca, cod_acidente, situacao_acidente, inicia_cat,
-      tipo_acidente, data_acidente, horas_trab, hora_acidente,
+      ult_dia, comun_policia, houve_obito, data_obito, emitente_cat,
+      cod_doenca, situacao_doenca, cod_acidente, situacao_acidente,
+      inicia_cat, tipo_acidente, data_acidente, horas_trab, hora_acidente,
       cod_parte_corpo, parte_corpo, lateralidade, local_acidente,
       testemunha, sofreu_acidente, epi, descricao_acidente,
       prov_acidente, cod_agente, agente
@@ -24,6 +25,7 @@ exports.salvarCadastro = async (req, res) => {
     );
 
     let numero = 1;
+
     if (rows.length > 0) {
       const ultimoRelatorio = rows[0].relatorio;
       const ultimoNumero = parseInt(ultimoRelatorio.split("/")[0]);
@@ -33,32 +35,46 @@ exports.salvarCadastro = async (req, res) => {
     const relatorio = `${String(numero).padStart(2, "0")}/${anoAtual}`;
 
     const colunas = [
-      "relatorio", "matricula", "nome", "nascimento", "telefone", "setor", "funcao", "cnpj", "empresa", "tel_empresa",
-      "endereco", "cep", "tipo_cat", "ult_dia", "comun_policia", "houve_obito", "data_obito", "cod_doenca", "situacao_doenca",
-      "cod_acidente", "situacao_acidente", "inicia_cat", "tipo_acidente", "data_acidente", "horas_trab", "hora_acidente",
-      "cod_parte_corpo", "parte_corpo", "lateralidade", "local_acidente", "testemunha", "sofreu_acidente", "epi",
-      "descricao_acidente", "prov_acidente", "cod_agente", "agente"
+      "relatorio", "matricula", "nome", "sexo", "nascimento",
+      "telefone", "setor", "funcao", "cnpj", "empresa", "tel_empresa",
+      "endereco", "cep", "tipo_cat", "ult_dia", "comun_policia",
+      "houve_obito", "data_obito", "emitente_cat", "cod_doenca",
+      "situacao_doenca", "cod_acidente", "situacao_acidente",
+      "inicia_cat", "tipo_acidente", "data_acidente", "horas_trab",
+      "hora_acidente", "cod_agente", "agente", "cod_parte_corpo",
+      "parte_corpo", "lateralidade", "local_acidente", "testemunha",
+      "sofreu_acidente", "epi", "descricao_acidente", "prov_acidente"
     ];
 
     const values = [
-      relatorio, matricula, nome, nascimento, telefone, setor, funcao, cnpj, empresa, tel_empresa,
-      endereco, cep, tipo_cat, ult_dia, comun_policia, houve_obito, data_obito, cod_doenca, situacao_doenca,
-      cod_acidente, situacao_acidente, inicia_cat, tipo_acidente, data_acidente, horas_trab, hora_acidente,
-      cod_parte_corpo, parte_corpo, lateralidade, local_acidente, testemunha, sofreu_acidente, epi,
-      descricao_acidente, prov_acidente, cod_agente, agente
+      relatorio, matricula, nome, sexo, nascimento,
+      telefone, setor, funcao, cnpj, empresa, tel_empresa,
+      endereco, cep, tipo_cat, ult_dia, comun_policia,
+      houve_obito, data_obito, emitente_cat, cod_doenca,
+      situacao_doenca, cod_acidente, situacao_acidente,
+      inicia_cat, tipo_acidente, data_acidente, horas_trab,
+      hora_acidente, cod_agente, agente, cod_parte_corpo,
+      parte_corpo, lateralidade, local_acidente, testemunha,
+      sofreu_acidente, epi, descricao_acidente, prov_acidente
     ];
 
     const placeholders = Array(values.length).fill("?").join(", ");
+
     const sql = `INSERT INTO cadastro (${colunas.join(", ")}) VALUES (${placeholders})`;
 
     await db.query(sql, values);
 
-    res.json({ message: "Cadastro salvo com sucesso!", relatorio });
+    res.json({
+      message: "Cadastro salvo com sucesso!",
+      relatorio
+    });
+
   } catch (error) {
     console.error("❌ Erro ao salvar relatório:", error);
     res.status(500).json({ error: "Erro ao salvar relatório" });
   }
 };
+
 
 // ============================
 // 🔹 Gerar próximo número de relatório
